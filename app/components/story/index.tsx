@@ -330,6 +330,7 @@ export function Screens({
   intro,
   evidence,
   device = false,
+  deviceShape,
 }: {
   items: Screen[];
   tone?: "paper" | "deep" | "dark";
@@ -346,9 +347,18 @@ export function Screens({
   evidence?: ReactNode;
   /** Clips recorded with the whole iPhone frame: shown at their own shape, corners rounded to the phone. */
   device?: boolean;
+  /** For device recordings of a different phone: its width / height and corner radius. */
+  deviceShape?: { ratio: string; radius: string };
 }) {
+  const shapeStyle = deviceShape
+    ? ({ "--device-ratio": deviceShape.ratio, "--device-radius": deviceShape.radius } as CSSProperties)
+    : {};
   return (
-    <section className={`${s.band} ${s[tone]} ${device ? s.device : ""}`} aria-label={label}>
+    <section
+      className={`${s.band} ${s[tone]} ${device ? s.device : ""}`}
+      aria-label={label}
+      style={shapeStyle}
+    >
       {(title || intro) && (
         <div className={`container grid ${s.bandHead}`}>
           {title && <h2 className={`display ${s.bandTitle}`}>{title}</h2>}
