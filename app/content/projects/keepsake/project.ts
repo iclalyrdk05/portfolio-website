@@ -8,7 +8,7 @@ export default defineProject({
   description:
     "Keepsake began as a publication built around a personal collection of matchbooks gathered from different cities, pairing each everyday object with the story behind it. The app is its digital extension: an organized archive where people can preserve photos, stories and personal moments without the physical clutter.",
   status: "published",
-  order: 9,
+  order: 10,
   coverAlt: "The Keepsake book beside a brass tray of collected matchbooks",
   year: 2025,
   facts: [

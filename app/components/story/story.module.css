@@ -431,7 +431,7 @@
 /* ---------- Band headline (title + intro above screens) ---------- */
 
 .bandHead {
-  row-gap: 1rem;
+  row-gap: 0.75rem;
   margin-bottom: clamp(2rem, 4vw, 3.5rem);
 }
 
@@ -440,15 +440,16 @@
   grid-column: 1 / -1;
 }
 
+/* Titles run wide (one line where they fit); the intro sits right under them. */
 .bandTitle {
   font-size: var(--text-lg);
   line-height: 1.15;
-  max-width: 24em;
-  text-wrap: balance;
+  max-width: 44em;
+  text-wrap: pretty;
 }
 
 .bandIntro {
-  max-width: 32rem;
+  max-width: 40rem;
   font-size: var(--text-sm);
   line-height: 1.6;
 }
@@ -466,15 +467,7 @@
   border-color: currentColor;
 }
 
-@media (min-width: 900px) {
-  .bandTitle {
-    grid-column: 1 / span 6;
-  }
-  .bandIntro {
-    grid-column: 8 / span 5;
-    align-self: end;
-  }
-}
+
 
 /* ---------- Overview ---------- */
 
@@ -877,4 +870,34 @@
 .videoToggle:focus-visible .videoState,
 .videoPaused {
   opacity: 1;
+}
+
+/* ---------- MotionPair ---------- */
+
+.motionGrid {
+  display: grid;
+  gap: 2rem var(--gutter);
+}
+
+@media (min-width: 800px) {
+  .motionGrid {
+    grid-template-columns: var(--motion-cols);
+    align-items: center;
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+}
+
+.motionFrame {
+  overflow: hidden;
+  border-radius: 0.4rem;
+  background: var(--paper-deep);
+  box-shadow: 0 1rem 2rem -1.25rem rgb(38 40 30 / 0.35);
+}
+
+.motionFrame .video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
 }

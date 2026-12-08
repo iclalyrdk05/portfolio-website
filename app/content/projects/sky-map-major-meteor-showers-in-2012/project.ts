@@ -7,7 +7,7 @@ export default defineProject({
   type: "Data Visualization, Poster Design",
   description: "This poster visualizes the major meteor showers of 2012 through a detailed sky map. It highlights the dates, constellations, and trajectories of each shower, transforming scientific data into an engaging and accessible visual experience.",
   status: "published",
-  order: 15,
+  order: 16,
   coverAlt: "Dark sky-map poster leaning against a metal wall",
   facts: [
     { label: "Format", value: "Poster" },

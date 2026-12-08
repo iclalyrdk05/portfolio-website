@@ -579,6 +579,55 @@ export function ImagePair({
   );
 }
 
+/* ---------- MotionPair: two motion pieces of different shapes, side by side ---------- */
+
+/**
+ * Two videos side by side at the same height, whatever their shape (e.g. a 16:9 logo
+ * animation next to a 4:5 brand video). Each column is as wide as its video's ratio.
+ */
+export function MotionPair({
+  title,
+  intro,
+  items,
+}: {
+  title: ReactNode;
+  intro?: ReactNode;
+  /**
+   * ratio is width / height, e.g. 16 / 9. width is the column's share of the row (in fr);
+   * by default it equals ratio, which makes both videos the same height. Give a smaller
+   * width to make one piece smaller; it is then centred against the larger one.
+   */
+  items: { video: VideoData; label: string; caption?: string; ratio: number; width?: number }[];
+}) {
+  return (
+    <section className={`container ${s.pair}`}>
+      <Reveal className={`grid ${s.bandHead}`}>
+        <h2 className={`display ${s.bandTitle}`}>{title}</h2>
+        {intro && (
+          <div className={s.bandIntro}>
+            <p>{intro}</p>
+          </div>
+        )}
+      </Reveal>
+      <div
+        className={s.motionGrid}
+        style={{ "--motion-cols": items.map((i) => `${i.width ?? i.ratio}fr`).join(" ") } as CSSProperties}
+      >
+        {items.map((item, i) => (
+          <Reveal key={item.label} delay={i * 0.08}>
+            <figure>
+              <div className={s.motionFrame} style={{ aspectRatio: String(item.ratio) }}>
+                <Video video={item.video} label={item.label} />
+              </div>
+              {item.caption && <figcaption className={s.clipCaption}><strong>{item.caption}</strong></figcaption>}
+            </figure>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Clips: short website recordings side by side ---------- */
 
 /**
