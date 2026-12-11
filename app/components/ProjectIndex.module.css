@@ -150,3 +150,17 @@
     flex-direction: column;
   }
 }
+
+/* Phones: two narrow columns, so titles and descriptions step down to app size. */
+@media (max-width: 639px) {
+  .title {
+    margin-top: 0.6rem;
+    font-size: 1.0625rem;
+  }
+  .tagline {
+    font-size: 0.8125rem;
+  }
+  .category {
+    font-size: 0.6875rem;
+  }
+}

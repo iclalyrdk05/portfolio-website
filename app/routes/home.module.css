@@ -18,3 +18,10 @@
   text-wrap: pretty;
 }
 
+
+/* Phones: standard app-size type. */
+@media (max-width: 639px) {
+  .intro {
+    font-size: 0.9375rem;
+  }
+}

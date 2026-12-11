@@ -916,3 +916,84 @@
   background: rgb(38 40 30 / 0.55);
   box-shadow: 0 0 0 3px var(--paper-deep);
 }
+
+/* ---------- Phones (under 640px) ----------
+   Standard app-size type (14px body, like Instagram and Google), only the key lines,
+   and phone screens in a still two-column grid instead of a sideways-scrolling row,
+   so nothing catches the finger while scrolling down. */
+@media (max-width: 639px) {
+  .prose,
+  .bandIntro,
+  .overviewBody,
+  .findingBody,
+  .statsBody,
+  .figcaption {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .title,
+  .statementText {
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+
+  .overviewTitle,
+  .pillarTitle,
+  .findingTitle,
+  .feature .title {
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  /* Secondary lines step aside on small screens; the titles carry the point. */
+  .pillarBody,
+  .overviewBody,
+  .evidenceSource,
+  .screenNote {
+    display: none;
+  }
+
+  .overview,
+  .pillars {
+    gap: 1.5rem;
+  }
+
+  .overviewTitle {
+    margin-bottom: 0.5rem;
+  }
+
+  .band {
+    margin-top: 2.5rem;
+    padding-block: 2.5rem;
+  }
+
+  .screens {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    overflow: visible;
+    scroll-snap-type: none;
+    gap: 1.75rem 1rem;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .screen {
+    scroll-snap-align: none;
+  }
+
+  .screenCaption {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .sideMedia .phone {
+    width: min(55vw, 13rem);
+  }
+
+  .device .videoState {
+    right: -0.6rem;
+    bottom: -0.6rem;
+  }
+}

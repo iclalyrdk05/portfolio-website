@@ -167,3 +167,10 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Content that fades in as it scrolls doesn't also slide on phones, so screens stay put. */
+@media (max-width: 899px) {
+  .reveal {
+    transform: none !important;
+  }
+}

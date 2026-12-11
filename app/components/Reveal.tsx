@@ -12,7 +12,7 @@ interface Props {
 export function Reveal({ children, delay = 0, className, style }: Props) {
   return (
     <motion.div
-      className={className}
+      className={className ? `reveal ${className}` : "reveal"}
       style={style}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}

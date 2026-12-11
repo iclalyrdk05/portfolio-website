@@ -149,3 +149,22 @@
 .study figcaption {
   text-wrap: balance;
 }
+
+/* Phones: standard app-size type. */
+@media (max-width: 639px) {
+  .title {
+    font-size: 2rem;
+  }
+  .summary {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+  .facts {
+    font-size: 0.8125rem;
+  }
+  .study h2:global(.display),
+  .study p:global(.display) {
+    font-size: 1.1875rem;
+    line-height: 1.3;
+  }
+}
