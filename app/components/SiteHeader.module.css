@@ -25,12 +25,16 @@
   height: var(--header-h);
 }
 
+/* The name in the site's one serif, slanted a little and set tight so it reads like a logo.
+   Gilda Display has no italic, so the slant is a gentle skew; it also sits a touch lower. */
 .wordmark {
+  display: inline-block;
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
+  font-size: 1.6rem;
+  letter-spacing: -0.035em;
+  line-height: 1;
   color: var(--olive);
+  transform: translateY(0.3rem) skewX(-8deg);
   position: relative;
   z-index: 2;
 }

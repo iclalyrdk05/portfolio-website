@@ -1,12 +1,16 @@
 /*
  * Abroadly: case study story.
- * Source: Abroadly.pdf (Fall 2025 presentation) and the app screens.
+ * Source: Abroadly.pdf (Fall 2025 presentation), the app screens and the prototype
+ * recordings (clips play one at a time, only while their band is on screen).
  * Structure: screens first, then the problem and approach in one short overview,
  * then each key flow as a titled band. Research findings are only what the
  * presentation states; anything marked "assumption" hasn't been tested yet.
  */
 import { Evidence, Feature, List, Overview, Screens, Walkthrough } from "~/components/story";
 import type { StoryProps } from "~/content/types";
+
+// The prototype recordings' phone: width / height and corner radius.
+const PHONE = { ratio: "492 / 1042", radius: "16% / 7.6%" };
 
 export default function AbroadlyStory({ media, video }: StoryProps) {
   return (
@@ -59,6 +63,7 @@ export default function AbroadlyStory({ media, video }: StoryProps) {
                     "Hard to find trustworthy peer advice",
                   ]}
                 />
+
               </>
             ),
           },
@@ -90,32 +95,31 @@ export default function AbroadlyStory({ media, video }: StoryProps) {
       />
 
       <Screens
+        sequence
+        device
+        deviceShape={PHONE}
+        label="Questions, groups and lists"
+        title="Questions, groups and lists, all in one place."
+        intro="Browse Q&A threads, find a community for your city or interest, and save places other students recommend."
+        items={[
+          { video: video("clip-qa"), alt: "Scrolling the Q&A feed and opening the replies under a question", caption: "Q&A threads" },
+          { video: video("clip-communities"), alt: "Switching to Communities and scrolling groups like Paris Food Explorers and Study Abroad Safety", caption: "Community groups" },
+          { video: video("clip-lists"), alt: "Switching to Lists and scrolling student-made lists for Rome, Paris and Barcelona", caption: "Student-created lists" },
+        ]}
+      />
+
+      <Screens
+        sequence
+        device
+        deviceShape={PHONE}
         label="Joining a verified group"
         title="Only verified students can join a group, so advice comes from people in the same situation."
         evidence={<Evidence kind="decision" />}
         intro="A quick student ID check, then straight into the group chat."
         numbered
         items={[
-          {
-            src: media("group-page"),
-            alt: "Europe Budget Travelers group page with 23 members, a description and a Join button",
-            caption: "Find a group",
-          },
-          {
-            src: media("id-scan"),
-            alt: "Camera view asking the student to fit the back of their ID inside a frame",
-            caption: "Scan your student ID",
-          },
-          {
-            src: media("id-verified"),
-            alt: "Identity Verified confirmation screen with a shield illustration and a Join the Group button",
-            caption: "Get verified",
-          },
-          {
-            src: media("group-chat"),
-            alt: "Group chat where members welcome a new student and trade tips on cheap travel",
-            caption: "Join the conversation",
-          },
+          { video: video("clip-verify"), alt: "Joining Europe Budget Travelers: scanning the front and back of a student ID, then Identity Verified", caption: "Verify your student ID" },
+          { video: video("clip-chat"), alt: "The group chat, where members welcome a new student and trade tips on cheap travel", caption: "Join the conversation" },
         ]}
       />
 
@@ -172,6 +176,7 @@ export default function AbroadlyStory({ media, video }: StoryProps) {
       />
 
       <Walkthrough
+        autoplay
         device
         side
         tone="deep"

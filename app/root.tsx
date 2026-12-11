@@ -9,8 +9,7 @@ import {
 import { MotionConfig } from "motion/react";
 import type { Route } from "./+types/root";
 
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/gilda-display/400.css";
 import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/instrument-sans/wght-italic.css";
 import "./styles/global.css";

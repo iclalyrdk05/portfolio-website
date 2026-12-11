@@ -30,7 +30,7 @@ export default function CaseStudy({ params }: Route.ComponentProps) {
   const next = projects[(i + 1) % projects.length]!;
 
   return (
-    <article>
+    <article className={styles.study}>
       {/* Same layout for every project: text and key facts on the left, cover on the right. */}
       <header className={`container grid ${styles.hero}`}>
         <motion.div

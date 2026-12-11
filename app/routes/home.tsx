@@ -31,12 +31,6 @@ export default function Home() {
 
         <div className={styles.what}>
           <p className={styles.intro}>{site.intro}</p>
-          <ul className={styles.focus} aria-label="Focus areas">
-            {site.focus.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-          <p className={styles.location}>{site.location}</p>
         </div>
       </motion.section>
 

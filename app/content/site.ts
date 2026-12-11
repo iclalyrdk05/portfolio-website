@@ -4,10 +4,8 @@ export const site = {
   url: "https://www.iclalyurdakok.com",
   role: "UX & Product Designer",
   // Adapted from the About page on the current site. Edit freely.
-  intro: "I design digital products and interfaces, with a foundation in typography, editorial and interaction design.",
-  location: "Communication Design, Parsons School of Design, New York",
-  /** Short list of what you do, shown on the home page. */
-  focus: ["UX/UI & Digital Product Design", "Publications & Editorial", "Brand Design"],
+  intro:
+    "I design digital products and interfaces, with a foundation in typography, editorial and interaction design. Communication Design at Parsons School of Design, New York.",
   description:
     "Portfolio of Iclal Yurdakok: UX/UI and digital product design, brand design, publications and editorial work.",
   email: "yurdakokiclal@gmail.com",

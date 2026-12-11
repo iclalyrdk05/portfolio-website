@@ -5,38 +5,16 @@
   border-bottom: 1px solid var(--rule);
 }
 
+/* Wide enough that the intro sits on two lines on desktop. */
 .what {
   display: grid;
   gap: 1rem;
-  max-width: 34rem;
+  max-width: 46rem;
 }
 
 .intro {
-  font-size: 1.125rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
-/* Plain italic text with dots between, not buttons: the filters below are the buttons. */
-.focus {
-  display: flex;
-  flex-wrap: wrap;
-  row-gap: 0.15rem;
-  font-style: italic;
-  font-size: var(--text-sm);
-  line-height: 1.5;
-  color: var(--olive);
-}
-
-/* The dot trails each item, so a wrapped line never starts with one. */
-.focus li:not(:last-child)::after {
-  content: "·";
-  margin-inline: 0.55em;
-  font-style: normal;
-  color: var(--muted);
-}
-
-.location {
-  font-size: var(--text-sm);
-  color: var(--muted);
-}

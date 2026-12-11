@@ -109,6 +109,7 @@ export default function KeepsakeStory({ media, video }: StoryProps) {
       />
 
       <Screens
+        sequence
         label="Saving a keepsake"
         title="Saving a keepsake takes three steps: a photo, its story, and where and when it’s from."
         evidence={<Evidence kind="decision" />}
@@ -139,6 +140,7 @@ export default function KeepsakeStory({ media, video }: StoryProps) {
       />
 
       <Screens
+        sequence
         label="Finding and revisiting a keepsake"
         tone="dark"
         title="Tags make years of objects easy to find, and each memory opens on its story first."
@@ -164,6 +166,7 @@ export default function KeepsakeStory({ media, video }: StoryProps) {
       />
 
       <Walkthrough
+        autoplay
         label="Full prototype walkthrough"
         video={video("full-flow")}
         title="The full app flow, from saving a keepsake to revisiting it."

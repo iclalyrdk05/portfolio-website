@@ -2,7 +2,8 @@
  * SaySo: case study story.
  * Sources: the user's case study draft (pasted in chat, 2026-11-24) and the updated prototype
  * recording (~/Desktop/portfolio website/SaySo updated project .mov, 2026-12-04). Clips are
- * cut from the recording and cropped to the phone. The user tested the working prototype with users over several rounds
+ * cut from the recording and cropped to the phone. In each band the clips play one at a
+ * time, only while the band is on screen, so the page isn't full of moving screens. The user tested the working prototype with users over several rounds
  * (told in chat, 2026-11-24); no counts or quotes were given, so none are shown.
  */
 import { Evidence, Overview, Pillars, Screens, Section, Walkthrough } from "~/components/story";
@@ -33,47 +34,20 @@ export default function SaySoStory({ media, video }: StoryProps) {
           {
             label: "Problem",
             title: "A busy week is one problem, but apps make you book it as five.",
-            body: (
-              <p>
-                Real needs come bundled: “clean the house by tomorrow night, and I need dinner for
-                six on Saturday.” Service apps are built around one service or one provider.
-              </p>
-            ),
+            body: <p>Service apps are built around one service or one provider.</p>,
           },
           {
             label: "Research",
             title: "Every app I studied starts with a category or a person, never the need.",
-            evidence: <Evidence kind="finding" source="Competitive review: Taskrabbit, Thumbtack, Booksy" />,
-            body: (
-              <p>
-                Taskrabbit is good at choosing, Thumbtack at clarifying a need, Booksy at identity and
-                real-time availability. All three ask you to pick a service or a provider first.
-              </p>
-            ),
+            evidence: <Evidence kind="finding" source="Taskrabbit, Thumbtack, Booksy" />,
           },
           {
-            label: "Research",
-            title: "Trust is decided on the profile, and people want to find that person again.",
-            evidence: <Evidence kind="finding" source="Earlier Taskrabbit study" />,
-            body: (
-              <p>
-                It’s hard to return to a helper you liked, letting someone into your home needs clear
-                access options, and where the service happens depends on the service.
-              </p>
-            ),
+            label: "Approach",
+            title: "So the design starts from the sentence, not the category.",
+            evidence: <Evidence kind="decision" />,
           },
         ]}
       />
-
-      <Section
-        title="So the design starts from the sentence, not the category."
-        evidence={<Evidence kind="decision" />}
-      >
-        <p>
-          Thumbtack’s “clarify the need”, Booksy’s clear identity and Taskrabbit’s comparison, all
-          behind one plain-language request.
-        </p>
-      </Section>
       <Pillars
         items={[
           { title: "Say it once", body: "Everything the app can read from the request, it fills in." },
@@ -85,6 +59,7 @@ export default function SaySoStory({ media, video }: StoryProps) {
 
       <Screens
         device
+        sequence
         deviceShape={PHONE}
         label="From request to confirmed details"
         tone="deep"
@@ -98,6 +73,7 @@ export default function SaySoStory({ media, video }: StoryProps) {
 
       <Screens
         device
+        sequence
         deviceShape={PHONE}
         label="Choosing a package"
         title="Packages show the shape of the help, and explain themselves."
@@ -112,6 +88,7 @@ export default function SaySoStory({ media, video }: StoryProps) {
 
       <Screens
         device
+        sequence
         deviceShape={PHONE}
         label="Paying and managing a booking"
         tone="dark"
@@ -127,6 +104,7 @@ export default function SaySoStory({ media, video }: StoryProps) {
 
       <Screens
         device
+        sequence
         deviceShape={PHONE}
         label="Finding helpers again"
         title="Finding someone again is built in."
@@ -161,6 +139,7 @@ export default function SaySoStory({ media, video }: StoryProps) {
         device
         deviceShape={PHONE}
         side
+        autoplay
         label="Full prototype walkthrough"
         video={video("full")}
         title="The full flow, from one sentence to a managed booking."

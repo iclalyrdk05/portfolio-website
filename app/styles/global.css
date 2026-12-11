@@ -10,7 +10,8 @@
   --rule-strong: rgb(38 40 30 / 0.4);
 
   /* Type */
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  /* Titles: a classic serif at normal width, easy to read. */
+  --font-display: "Gilda Display", "Iowan Old Style", Georgia, serif;
   --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 
   --text-xs: 0.75rem;
@@ -119,19 +120,20 @@ button {
   column-gap: var(--gutter);
 }
 
+/* Gilda Display is set loosely by default; a touch of tightening keeps words together
+   without crowding the letters. */
 .display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.98;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .label {
   font-family: var(--font-sans);
   font-size: var(--text-xs);
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
 

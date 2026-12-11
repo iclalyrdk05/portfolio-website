@@ -66,13 +66,14 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem 0.75rem;
+  gap: 2.5rem 1rem;
 }
 
 @media (min-width: 900px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3.5rem 1rem;
+    /* Wider gutters so one card's category doesn't run into the next card's title. */
+    gap: 3.5rem 2.25rem;
   }
 }
 
@@ -130,11 +131,11 @@
   margin-top: 0.2rem;
 }
 
+/* The short description under each title uses the body sans, so it reads as a caption. */
 .tagline {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.9375rem;
-  line-height: 1.3;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.4;
   color: var(--muted);
 }
 

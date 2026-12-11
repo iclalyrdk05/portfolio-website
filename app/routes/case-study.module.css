@@ -13,7 +13,7 @@
 .title {
   margin-top: 0.75rem;
   font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.02em;
 }
 
@@ -100,8 +100,7 @@
 
 .stepLabel {
   font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--muted);
   transition: color 0.3s;
 }
@@ -133,4 +132,20 @@
 
 .nextStep:hover .arrow {
   transform: translateX(0.25em);
+}
+
+/* Section titles a step smaller than the project name, so they read like calm subtitles. */
+.study h2:global(.display),
+.study p:global(.display) {
+  font-size: clamp(1.2rem, 0.98rem + 0.6vw, 1.45rem);
+}
+
+/* Every title and paragraph splits its lines evenly, so no line ends with a lone word or two. */
+.study h1,
+.study h2,
+.study h3,
+.study p,
+.study li,
+.study figcaption {
+  text-wrap: balance;
 }

@@ -18,17 +18,21 @@ export function Video({
   video,
   label,
   controls = false,
+  clickToPlay = false,
 }: {
   video: VideoData;
   /** Describes what the video shows, for screen readers. */
   label: string;
   controls?: boolean;
+  /** Start as a still (the poster) with a play button; plays only when clicked. */
+  clickToPlay?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [reduced, setReduced] = useState(false);
   // A visitor who pauses a clip keeps it paused, even when it scrolls back into view.
-  const [userPaused, setUserPaused] = useState(false);
-  const autoplay = !controls && !reduced;
+  // Click-to-play clips start paused.
+  const [userPaused, setUserPaused] = useState(clickToPlay);
+  const autoplay = !controls && (!reduced || clickToPlay);
 
   useEffect(() => {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -102,8 +106,88 @@ export function Video({
         preload="metadata"
         aria-hidden="true"
       />
-      <span className={`${s.videoState} ${userPaused ? s.videoPaused : ""}`} aria-hidden="true">
+      <span
+        className={`${s.videoState} ${userPaused ? s.videoPaused : ""}`}
+        aria-hidden="true"
+      >
         {userPaused ? "▶" : "❚❚"}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * A clip played by its band, one at a time (see Screens `sequence`). It shows its still
+ * until it is the active clip and the band is on screen, then plays once and reports
+ * when it ends. Clicking it makes it the active clip, or pauses it if it already is.
+ */
+function SequenceVideo({
+  video,
+  label,
+  active,
+  running,
+  onEnded,
+  onSelect,
+  alone = false,
+}: {
+  video: VideoData;
+  label: string;
+  active: boolean;
+  running: boolean;
+  onEnded: () => void;
+  onSelect: () => void;
+  /** The band's only clip: it simply loops. */
+  alone?: boolean;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const played = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (active && running) {
+      played.current = true;
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+      // A clip that is no longer active goes back to its still.
+      if (!active && played.current) {
+        played.current = false;
+        el.load();
+      }
+    }
+  }, [active, running]);
+
+  const playing = active && running;
+  return (
+    <div
+      className={s.videoToggle}
+      role="button"
+      tabIndex={0}
+      aria-label={`${label}. ${playing ? "Pause" : "Play"} video`}
+      aria-pressed={!playing}
+      onClick={onSelect}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
+    >
+      <video
+        ref={ref}
+        className={s.video}
+        src={video.src}
+        poster={video.poster}
+        muted
+        loop={alone}
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        onEnded={onEnded}
+      />
+      <span className={`${s.videoState} ${playing ? "" : s.videoPaused}`} aria-hidden="true">
+        {playing ? "❚❚" : "▶"}
       </span>
     </div>
   );
@@ -331,6 +415,8 @@ export function Screens({
   evidence,
   device = false,
   deviceShape,
+  clickToPlay = false,
+  sequence = false,
 }: {
   items: Screen[];
   tone?: "paper" | "deep" | "dark";
@@ -349,7 +435,47 @@ export function Screens({
   device?: boolean;
   /** For device recordings of a different phone: its width / height and corner radius. */
   deviceShape?: { ratio: string; radius: string };
+  /** Clips start as stills with a play button, so a band doesn't fill with motion. */
+  clickToPlay?: boolean;
+  /**
+   * Clips play one at a time, in order, only while this band is on screen: when one
+   * ends, the next starts. The others show their stills. Click a clip to jump to it.
+   */
+  sequence?: boolean;
 }) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const videoIdx = items.map((it, i) => (it.video ? i : -1)).filter((i) => i >= 0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+  }, []);
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el || !sequence) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(!!entry?.isIntersecting), {
+      threshold: 0.35,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [sequence]);
+
+  // The clip that plays now: the chosen one, or the band's first clip.
+  const current = videoIdx.includes(active) ? active : videoIdx[0];
+  const nextAfter = (i: number) => {
+    const k = videoIdx.indexOf(i);
+    return videoIdx[(k + 1) % videoIdx.length] ?? i;
+  };
+  const select = (i: number) => {
+    if (i === current) setPaused((p) => !p);
+    else {
+      setActive(i);
+      setPaused(false);
+    }
+  };
   const shapeStyle = deviceShape
     ? ({ "--device-ratio": deviceShape.ratio, "--device-radius": deviceShape.radius } as CSSProperties)
     : {};
@@ -371,6 +497,7 @@ export function Screens({
         </div>
       )}
       <ol
+        ref={listRef}
         className={`container ${s.screens} ${stagger ? s.stagger : ""}`}
         style={{ "--count": items.length } as CSSProperties}
       >
@@ -379,7 +506,19 @@ export function Screens({
             <Reveal delay={i * 0.08}>
               <div className={s.phone}>
                 {item.video ? (
-                  <Video video={item.video} label={item.alt} />
+                  sequence ? (
+                    <SequenceVideo
+                      video={item.video}
+                      label={item.alt}
+                      active={i === current}
+                      running={visible && !paused}
+                      onEnded={() => setActive(nextAfter(i))}
+                      onSelect={() => select(i)}
+                      alone={videoIdx.length === 1}
+                    />
+                  ) : (
+                    <Video video={item.video} label={item.alt} clickToPlay={clickToPlay} />
+                  )
                 ) : (
                   item.src && (
                     <Picture picture={item.src} alt={item.alt} sizes="(min-width: 900px) 22vw, 60vw" />
