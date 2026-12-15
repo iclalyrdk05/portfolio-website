@@ -27,7 +27,7 @@ export default function GoogleMapsStory({ media, video }: StoryProps) {
         items={[
           { video: video("clip-search"), alt: "Prototype clip: searching for New York City Hall", caption: "Search a destination" },
           { video: video("clip-route"), alt: "Prototype clip: the standard walking route in the usual teal palette", caption: "Standard route" },
-          { video: video("safety-switch"), alt: "Prototype clip: the route screen switches from teal to yellow as Safety Layer turns on", caption: "Switching Safety Layer on" },
+          { video: video("safety-switch"), alt: "Prototype clip: tapping the Safety Layer switch on the Walk panel turns the route screen from teal to yellow", caption: "Switching Safety Layer on" },
         ]}
       />
 

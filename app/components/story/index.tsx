@@ -19,6 +19,7 @@ export function Video({
   label,
   controls = false,
   clickToPlay = false,
+  timeline = false,
 }: {
   video: VideoData;
   /** Describes what the video shows, for screen readers. */
@@ -26,8 +27,11 @@ export function Video({
   controls?: boolean;
   /** Start as a still (the poster) with a play button; plays only when clicked. */
   clickToPlay?: boolean;
+  /** A thin progress line under the video with elapsed and total time; click it to jump. */
+  timeline?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [time, setTime] = useState({ at: 0, total: 0 });
   const [reduced, setReduced] = useState(false);
   // A visitor who pauses a clip keeps it paused, even when it scrolls back into view.
   // Click-to-play clips start paused.
@@ -105,6 +109,12 @@ export function Video({
         playsInline
         preload="metadata"
         aria-hidden="true"
+        onLoadedMetadata={(e) => setTime({ at: e.currentTarget.currentTime, total: e.currentTarget.duration })}
+        onTimeUpdate={
+          timeline
+            ? (e) => setTime({ at: e.currentTarget.currentTime, total: e.currentTarget.duration })
+            : undefined
+        }
       />
       <span
         className={`${s.videoState} ${userPaused ? s.videoPaused : ""}`}
@@ -112,8 +122,36 @@ export function Video({
       >
         {userPaused ? "▶" : "❚❚"}
       </span>
+      {timeline && time.total > 0 && (
+        <div
+          className={s.timeline}
+          onClick={(e) => {
+            // Jump to the clicked point without also pausing the video.
+            e.stopPropagation();
+            const el = ref.current;
+            const bar = e.currentTarget.querySelector<HTMLElement>(`.${s.timelineTrack}`);
+            if (!el || !bar) return;
+            const r = bar.getBoundingClientRect();
+            const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+            el.currentTime = f * time.total;
+          }}
+          aria-hidden="true"
+        >
+          <span className={s.timelineTime}>{clock(time.at)}</span>
+          <span className={s.timelineTrack}>
+            <span className={s.timelineFill} style={{ width: `${(time.at / time.total) * 100}%` }} />
+          </span>
+          <span className={s.timelineTime}>{clock(time.total)}</span>
+        </div>
+      )}
     </div>
   );
+}
+
+/** Seconds as m:ss. */
+function clock(sec: number) {
+  const t = Math.max(0, Math.floor(sec));
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 }
 
 /**
@@ -242,7 +280,7 @@ export function Walkthrough({
           </div>
           <Reveal className={s.sideMedia}>
             <div className={wide ? s.browser : s.phone} style={shapeStyle}>
-              <Video video={video} label={label} controls={!autoplay} />
+              <Video video={video} label={label} controls={!autoplay} timeline={autoplay} />
             </div>
           </Reveal>
         </div>
@@ -262,7 +300,7 @@ export function Walkthrough({
       </div>
       <Reveal className={`container ${s.walkthrough}`}>
         <div className={wide ? s.browser : s.phone} style={shapeStyle}>
-          <Video video={video} label={label} controls={!autoplay} />
+          <Video video={video} label={label} controls={!autoplay} timeline={autoplay} />
         </div>
       </Reveal>
     </section>
