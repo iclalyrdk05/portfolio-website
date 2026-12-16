@@ -9,7 +9,7 @@ export default defineProject({
     "A website that lets people explore distant neighborhoods through street views, local sounds, weather and everyday updates. Feel somewhere, without being there.",
   year: 2026,
   status: "published",
-  order: 4,
+  order: 2,
   coverAlt: "A tablet showing ALTROVE: a lit bridge over a canal in Jordaan, Amsterdam at dusk, with the local time, weather and activity along the bottom",
   facts: [
     { label: "Platform", value: "Website, designed for iPad" },
